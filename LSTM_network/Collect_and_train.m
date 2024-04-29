@@ -5,13 +5,15 @@ close all;
 initpoints=50;
 X_train=cell(initpoints,1);
 Y_train=cell(initpoints,1);
-angles=zeros(1,initpoints);
+angles=zeros(2,initpoints);
 
 
 for i =1:initpoints
-angle=rand*2*pi-pi;
-angles(i)=angle;
-init=[angle,0,angle,0];
+angle1=rand*2*pi-pi;
+angle2=rand*2*pi-pi;
+angles(1,i)=angle1;
+angles(2,i)=angle2;
+init=[angle1,0,angle2,0];
 
 data=simulate_once(init)';
 
@@ -48,9 +50,5 @@ options = trainingOptions("adam", ...
 
 
 netLSTM = trainnet(X_train, Y_train, layers,"mse",options);
-
-
-
-
 
 

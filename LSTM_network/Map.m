@@ -1,8 +1,10 @@
-angle_tests=rand(1,50)*2*pi-pi;
-pred_errors=zeros(1,50);
 
-for i=1:50
-    initconds=[angle_tests(i),0,angle_tests(i),0];
+testpoints=50;
+angle_tests=rand(2,testpoints)*2*pi-pi;
+pred_errors=zeros(1,testpoints);
+
+for i=1:testpoints
+    initconds=[angle_tests(1,i),0,angle_tests(2,i),0];
     Y_test=simulate_once(initconds);
  
    
@@ -18,10 +20,16 @@ for i=1:50
     end
 end
 angle_tests=angle_tests*(180/pi);
+plot3(angle_tests(1,:),angle_tests(2,:),pred_errors,'o');
 hold on;
-plot(angle_tests,pred_errors,'o');
 grid on;
-xlabel("Kiinduló helyzetek");
-ylabel("A hiba az egyes kiinduló helyzetkhez");
-plot(angles,0);
-legend("Teszt pontok hibái","Tanító pontok");
+xlabel("A kötött inga kezdő szöge [°]");
+ylabel("A nem kötött inga kezdő szöge [°]");
+zlabel("A hiba az egyes kiinduló helyzetkhez");
+plot3(angles(1,:),angles(2,:),zeros(1,size(angles,2)),"square");
+r=120;
+teta=-pi:0.01:pi;
+x=r*cos(teta);
+y=r*sin(teta);
+plot3(x,y,zeros(1,numel(x)),"-");
+legend("Teszt pontok hibái","Tanító pontok","120°-os kitérések");
